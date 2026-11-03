@@ -1,4 +1,4 @@
-# Deliberation
+# Multi-party Agreements
 
 An experimental standalone web app and TypeScript core extracted from Civic
 Ledger's multi-party deliberation. Run it without Civic Ledger, Cloudflare,
@@ -183,8 +183,8 @@ draft an approach; it cannot promote an intention into a commitment or reserve,
 deliver or accept funds. The snapshot is untrusted model input; a stale draft
 cannot overwrite a newer shared record.
 
-`@deliberation/core/agreements` provides a domain-neutral versioned acceptance
-model. `@deliberation/core/donor-coordination` is a separate domain adapter with
+`@civic-ledger/multi-party-agreements/agreements` provides a domain-neutral versioned acceptance
+model. `@civic-ledger/multi-party-agreements/donor-coordination` is a separate domain adapter with
 the donor lifecycle, expiry, evidence gates, dependency impacts and funding
 readiness. Keeping that adapter separate avoids imposing money or donor roles
 on the general deliberation protocol.
@@ -202,7 +202,7 @@ node web/server.mjs
 ```
 
 If using the supplied standalone ZIP, `dist/` is already built: extract it and
-run `npm start` in its `deliberation` directory. No installation is needed to
+run `npm start` in the extracted app directory. No installation is needed to
 run that bundled local app.
 
 Node >=22.13 is required for TypeScript examples and tests. The build emits
@@ -213,7 +213,7 @@ been published. It retains the source repository's AGPL-3.0-only license.
 ## Small public API
 
 ```ts
-import { createSession, decide, apply, project } from "@deliberation/core";
+import { createSession, decide, apply, project } from "@civic-ledger/multi-party-agreements";
 
 let session = createSession(config);
 const events = decide(session, {
@@ -274,7 +274,7 @@ future protocol work, not supported features in this release.
 
 ## Optional providers
 
-`@deliberation/core/providers` exports `SynthesisProvider`, `manualProvider`,
+`@civic-ledger/multi-party-agreements/providers` exports `SynthesisProvider`, `manualProvider`,
 `modelProvider`, and `generateSynthesis`. The core never chooses a model or sends
 data on its own. A host must supply the transport to `modelProvider`. The local
 web server's optional OpenAI transport is separate in `web/ai.mjs`; credentials

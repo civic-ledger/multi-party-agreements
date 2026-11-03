@@ -189,5 +189,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   createAppServer({
     apiKey: process.env.OPENAI_API_KEY || "",
     model: process.env.OPENAI_MODEL || defaultModel,
-  }).listen(port, "127.0.0.1", () => console.log(`Deliberation: http://127.0.0.1:${port}`));
+  }).listen(port, "127.0.0.1", () =>
+    console.log(`Multi-party Agreements: http://127.0.0.1:${port}`),
+  );
 }

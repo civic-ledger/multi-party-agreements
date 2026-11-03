@@ -6,7 +6,7 @@ const gaps = [];
 if (metadata.private !== false) {
   gaps.push("npm publishing remains disabled (private must be deliberately changed to false).");
 }
-if (metadata.name === "@deliberation/core") {
+if (["@deliberation/core", "@civic-ledger/multi-party-agreements"].includes(metadata.name)) {
   gaps.push("Confirm an owned npm name/scope and update the provisional package name.");
 }
 const repository =

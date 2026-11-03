@@ -1,12 +1,12 @@
 # API and integration contract
 
 All exports are ESM, with TypeScript declarations. The provisional package name
-is `@deliberation/core`. Runtime consumers do not need TypeScript. The core has
+is `@civic-ledger/multi-party-agreements`. Runtime consumers do not need TypeScript. The core has
 no runtime dependencies; the reference server uses Node.js built-ins.
 
 ## Sessions
 
-Import from `@deliberation/core`.
+Import from `@civic-ledger/multi-party-agreements`.
 
 | Function                                               | Contract                                                                                                                                   |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -65,7 +65,7 @@ cryptographic integrity, signatures or hash chaining to session event records.
 
 ## General agreements
 
-Import from `@deliberation/core/agreements` or the root export.
+Import from `@civic-ledger/multi-party-agreements/agreements` or the root export.
 
 - `proposeAgreement(input)` creates versioned terms, host-defined reference
   IDs/revisions, a required party set and empty acceptances.
@@ -83,7 +83,7 @@ identity, a legal signature, a payment or an enforceable legal determination.
 ## Providers
 
 Import `SynthesisProvider`, `SynthesisInput`, `manualProvider`, `modelProvider`
-and `generateSynthesis` from `@deliberation/core/providers`.
+and `generateSynthesis` from `@civic-ledger/multi-party-agreements/providers`.
 
 A provider implements `synthesize(input): Promise<unknown>`. Input contains the
 issue, categories, original contributions, prior synthesis and modification
@@ -99,7 +99,7 @@ faithfulness and actual account access need separate evaluation.
 
 ## Donor adapter
 
-Import from `@deliberation/core/donor-coordination`.
+Import from `@civic-ledger/multi-party-agreements/donor-coordination`.
 
 `createCoordination`, `decideCoordination`, `applyCoordination` and
 `projectCoordination` follow the same injected-time/event approach.

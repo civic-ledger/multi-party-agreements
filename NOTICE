@@ -1,11 +1,12 @@
-Deliberation — experimental multi-party deliberation and agreements
+Multi-party Agreements — experimental agreement coordination platform
 
 Copyright (c) 2026 Civic Ledger contributors
 SPDX-License-Identifier: AGPL-3.0-only
 
 This module was extracted from the Civic Ledger application. The original
 copyright attribution is preserved. This preparation does not relicense that
-code or establish ownership of the provisional @deliberation npm scope.
+code or establish ownership of any npm scope. The project was formerly named
+Deliberation; its discussion component retains that name.
 
 The complete, unmodified GNU Affero General Public License version 3 is in
 LICENSE. That text was obtained from the SPDX license-list-data project:

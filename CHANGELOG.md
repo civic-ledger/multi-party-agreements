@@ -3,7 +3,15 @@
 The versions below describe local development, not npm or GitHub releases.
 No version listed here has been published by this preparation.
 
-## Unreleased — linting and formatting
+## Unreleased — Multi-party Agreements
+
+- Rename the project and repository from Deliberation to Multi-party Agreements.
+- Rename the provisional package to `@civic-ledger/multi-party-agreements` and
+  update app branding, documentation and repository links.
+- Retain the deliberation component, existing protocol identifiers and saved
+  records. npm publication remains disabled.
+
+## Linting and formatting
 
 - Apply consistent source formatting with pinned Prettier and editor settings.
 - Enforce JavaScript and TypeScript ESLint rules with no tolerated warnings.

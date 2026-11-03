@@ -1,8 +1,8 @@
 {
-  "name": "@deliberation/core",
+  "name": "@civic-ledger/multi-party-agreements",
   "version": "0.0.3",
   "private": true,
-  "description": "Experimental multi-party deliberation and versioned agreement protocol, with a standalone reference app",
+  "description": "Experimental platform for forming and coordinating agreements among multiple parties, with a standalone web app and TypeScript core",
   "license": "AGPL-3.0-only",
   "type": "module",
   "engines": {
@@ -80,18 +80,18 @@
   },
   "sideEffects": false,
   "keywords": [
+    "multi-party-agreements",
+    "agreement-coordination",
     "deliberation",
-    "multi-party",
-    "agreements",
     "event-sourcing",
     "typescript"
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/civic-ledger/deliberation.git"
+    "url": "https://github.com/civic-ledger/multi-party-agreements.git"
   },
   "bugs": {
-    "url": "https://github.com/civic-ledger/deliberation/issues"
+    "url": "https://github.com/civic-ledger/multi-party-agreements/issues"
   },
-  "homepage": "https://github.com/civic-ledger/deliberation#readme"
+  "homepage": "https://github.com/civic-ledger/multi-party-agreements#readme"
 }

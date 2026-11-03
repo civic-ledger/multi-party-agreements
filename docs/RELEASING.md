@@ -32,7 +32,7 @@ module; start from the scoped export and retain NOTICE.
 ## Before making a repository public
 
 - Confirm the repository owner, project name, maintainers and actual repository
-  URL. The name `@deliberation/core` is provisional and no scope ownership is
+  URL. The name `@civic-ledger/multi-party-agreements` is provisional and no scope ownership is
   established by this preparation.
 - Retain AGPL-3.0-only and the original attribution. Check that every contribution,
   prompt, fixture and dependency is authorized for redistribution. Changing the

@@ -10,7 +10,7 @@ escrow. The reference app is a loopback-only local prototype.
 ## Reporting
 
 Report vulnerabilities privately through
-[GitHub private vulnerability reporting](https://github.com/civic-ledger/deliberation/security/advisories/new).
+[GitHub private vulnerability reporting](https://github.com/civic-ledger/multi-party-agreements/security/advisories/new).
 Private reporting is enabled for this repository. Repository owner
 [@icemilo](https://github.com/icemilo) maintains this experimental project.
 
