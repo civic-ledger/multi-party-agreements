@@ -55,6 +55,5 @@ prompts whose rights and disclosure permissions are unclear.
 Repository maintainers review changes. Changes to defaults or protocol meaning
 need an explicit design rationale, compatibility notes and tests. Disagreement
 about governance or semantics should remain visible in the issue or PR; a green
-test run does not resolve questions of legitimacy. Before first publication,
-the repository owner must name the maintainers and configure a private security
-reporting channel as described in the release checklist.
+test run does not resolve questions of legitimacy. The current maintainer is [@icemilo](https://github.com/icemilo). Use the private
+security reporting channel described in SECURITY.md for vulnerabilities.

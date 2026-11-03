@@ -11,10 +11,10 @@ AI synthesis, plus a donor-coordination adapter for “many donors, one outcome.
 It runs independently of Civic Ledger, from which the initial policy helpers
 were extracted.
 
-**Status:** experimental `0.0.3`, unpublished source candidate. The name
-`@deliberation/core` is provisional; npm publishing is deliberately disabled
-until the maintainer confirms an owned npm scope. The GitHub publication target
-is [`civic-ledger/deliberation`](https://github.com/civic-ledger/deliberation).
+**Status:** experimental `0.0.3`. Source is available in
+[`civic-ledger/deliberation`](https://github.com/civic-ledger/deliberation).
+The name `@deliberation/core` remains provisional; npm publishing is deliberately
+disabled until the maintainer confirms an owned npm scope.
 This is not a stable 1.0 protocol or a production financial service.
 
 ## Try the source

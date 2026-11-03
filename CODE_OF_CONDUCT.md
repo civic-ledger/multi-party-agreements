@@ -14,6 +14,8 @@ Explain moderation decisions when doing so will not disclose private information
 or create further harm. Apply these expectations to maintainers as well as other
 contributors. A reporter should not be asked to publish sensitive details.
 
-Before public launch, the repository owner must provide a verified private
-maintainer contact for conduct reports. Until then, contact the person who gave
-you this source candidate privately; no public report channel is implied.
+Repository owner [@icemilo](https://github.com/icemilo) is the current maintainer.
+A dedicated private conduct inbox is not published yet. If a conduct concern
+needs private handling, ask the maintainer to arrange a private contact without
+posting the details or identifying information publicly. Security vulnerabilities
+use the private reporting channel in SECURITY.md.

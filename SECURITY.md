@@ -9,17 +9,15 @@ escrow. The reference app is a loopback-only local prototype.
 
 ## Reporting
 
-This source candidate does not yet have a public repository or a configured
-private reporting channel. Before publication, the repository owner must enable
-GitHub private vulnerability reporting (or name another verified private channel)
-and update this section with the actual location. Do not invent or rely on a
-placeholder email address. Do not post credentials, access links, private records
-or exploit details in public issues. Until a channel exists, keep a finding
-private and contact the party that supplied this source candidate directly.
+Report vulnerabilities privately through
+[GitHub private vulnerability reporting](https://github.com/civic-ledger/deliberation/security/advisories/new).
+Private reporting is enabled for this repository. Repository owner
+[@icemilo](https://github.com/icemilo) maintains this experimental project.
 
-No response-time SLA is promised. Once maintainers and a private channel are
-established, reports should include a minimal synthetic reproduction, affected
-version, impact and any proposed mitigation.
+Do not post credentials, participant access links, private records or exploit
+details in public issues. Reports should include a minimal synthetic reproduction,
+affected version, impact and any proposed mitigation. No response-time SLA or
+production security certification is promised.
 
 ## Integration boundaries
 
