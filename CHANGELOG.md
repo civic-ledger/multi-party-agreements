@@ -3,7 +3,14 @@
 The versions below describe local development, not npm or GitHub releases.
 No version listed here has been published by this preparation.
 
-## Unreleased — open-source preparation
+## Unreleased — linting and formatting
+
+- Apply consistent source formatting with pinned Prettier and editor settings.
+- Enforce JavaScript and TypeScript ESLint rules with no tolerated warnings.
+- Run read-only lint and format checks in the existing push/PR CI workflow.
+- Include the tooling configuration in independent source exports.
+
+## Open-source preparation
 
 - Include the complete AGPL-3.0-only text and preserve origin attribution.
 - Add independent dependency locking, source export, package-consumer checks,
