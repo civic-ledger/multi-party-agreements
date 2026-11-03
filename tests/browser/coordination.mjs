@@ -91,8 +91,32 @@ async function open(url) {
   return page;
 }
 async function refresh(page) {
+  const previous = await page.locator("#workspace").elementHandle();
+  const reply = page.waitForResponse(
+    (response) =>
+      /\/api\/agreements\/[^/]+$/.test(new URL(response.url()).pathname) &&
+      response.request().method() === "GET",
+  );
   await page.getByRole("button", { name: "Refresh record", exact: true }).click();
-  await page.locator("#metrics .metric").first().waitFor();
+  const response = await reply;
+  assert.equal(response.status(), 200);
+  await previous.waitForElementState("hidden");
+}
+async function commandClick(page, name, position = "only") {
+  const previous = await page.locator("#workspace").elementHandle();
+  const reply = page.waitForResponse(
+    (response) =>
+      new URL(response.url()).pathname.endsWith("/commands") &&
+      response.request().method() === "POST",
+  );
+  const buttons = page.getByRole("button", { name, exact: true });
+  const button =
+    position === "last" ? buttons.last() : position === "first" ? buttons.first() : buttons;
+  await button.click();
+  const response = await reply;
+  const result = await response.json();
+  assert.equal(response.status(), 200, result.code);
+  await previous.waitForElementState("hidden");
 }
 async function tab(page, name) {
   await page.getByRole("button", { name, exact: true }).click();
@@ -105,7 +129,7 @@ async function offer(page, amount, deadline, description, condition = "") {
 }
 async function proofAction(page, name, text) {
   page.once("dialog", (dialog) => dialog.accept(text));
-  await page.getByRole("button", { name, exact: true }).first().click();
+  await commandClick(page, name, "first");
 }
 try {
   const coordinator = await open(origin + "/coordination.html");
@@ -141,7 +165,7 @@ try {
     "Verify that the outcome delivery plan is current.",
   );
   await donorA.locator("input[name=publish]").check();
-  await donorA.getByRole("button", { name: "Record donor position", exact: true }).click();
+  await commandClick(donorA, "Record donor position");
   await donorA.getByText("Conditional offer", { exact: true }).waitFor();
   await refresh(donorB);
   await tab(donorB, "Offers & conditions");
@@ -149,7 +173,7 @@ try {
     .locator("#description")
     .fill("I am holding back because Donor A appears to cover the whole need.");
   await donorB.locator("input[name=dependency]").check();
-  await donorB.getByRole("button", { name: "Record donor position", exact: true }).click();
+  await commandClick(donorB, "Record donor position");
   await refresh(coordinator);
   assert.match(await coordinator.locator("#metrics").innerText(), /Conditional offers/);
   assert.equal(
@@ -168,7 +192,7 @@ try {
       { exact: true },
     )
     .waitFor();
-  await donorB.getByRole("button", { name: "Acknowledge change", exact: true }).last().click();
+  await commandClick(donorB, "Acknowledge change", "last");
   await tab(donorB, "Offers & conditions");
   assert.ok(
     (await donorB.locator("#workspace").innerText()).includes("position needs donor review"),
@@ -182,7 +206,7 @@ try {
     "I renew my offer at sixty with a new deadline and a verified delivery plan.",
     "Verify that the outcome delivery plan is current.",
   );
-  await donorA.getByRole("button", { name: "Publish current offer terms", exact: true }).click();
+  await commandClick(donorA, "Publish current offer terms");
   await refresh(donorB);
   await donorB.getByRole("button", { name: "Turn intention into offer", exact: true }).click();
   await offer(
@@ -192,7 +216,7 @@ try {
     "I now offer forty alongside Donor A's renewed support.",
     "Verify that the outcome delivery plan is current.",
   );
-  await donorB.getByRole("button", { name: "Publish current offer terms", exact: true }).click();
+  await commandClick(donorB, "Publish current offer terms");
   await refresh(recipient);
   // Wait for each rendered result before accepting the next offer.
   for (const remaining of [2, 1]) {
@@ -200,10 +224,7 @@ try {
       (count) => document.querySelectorAll('[data-action="accept-offer"]').length === count,
       remaining,
     );
-    await recipient
-      .getByRole("button", { name: "Accept conditional offer", exact: true })
-      .first()
-      .click();
+    await commandClick(recipient, "Accept conditional offer", "first");
   }
   await recipient.waitForFunction(
     () => document.querySelectorAll('[data-action="accept-offer"]').length === 0,
@@ -227,7 +248,7 @@ try {
     "Donor A's reservation evidence reference for sixty.",
   );
   await refresh(verifier);
-  await verifier.getByRole("button", { name: "Verify reservation", exact: true }).click();
+  await commandClick(verifier, "Verify reservation");
   await refresh(donorB);
   await proofAction(
     donorB,
@@ -235,22 +256,20 @@ try {
     "Donor B's reservation evidence reference for forty.",
   );
   await refresh(verifier);
-  await verifier.getByRole("button", { name: "Verify reservation", exact: true }).click();
+  await commandClick(verifier, "Verify reservation");
   await refresh(coordinator);
-  await coordinator
-    .getByRole("button", { name: "Propose agreement for acceptance", exact: true })
-    .click();
+  await commandClick(coordinator, "Propose agreement for acceptance");
   await coordinator.getByRole("heading", { name: "Agreement revision 1", exact: true }).waitFor();
   for (const person of [recipient, donorA]) {
     await refresh(person);
     await tab(person, "Agreement");
-    await person.getByRole("button", { name: "Accept agreement revision 1", exact: true }).click();
+    await commandClick(person, "Accept agreement revision 1");
   }
   await refresh(coordinator);
   await coordinator.getByRole("heading", { name: "Allocation blocked", exact: true }).waitFor();
   await refresh(donorB);
   await tab(donorB, "Agreement");
-  await donorB.getByRole("button", { name: "Accept agreement revision 1", exact: true }).click();
+  await commandClick(donorB, "Accept agreement revision 1");
   await refresh(coordinator);
   await coordinator.getByRole("heading", { name: "Allocation ready", exact: true }).waitFor();
   await mkdir("outputs/deliberation", { recursive: true });
@@ -272,7 +291,7 @@ try {
     "The amount and terms have changed; everyone needs to review again.",
     "Verify the updated outcome plan before reservation.",
   );
-  await donorA.getByRole("button", { name: "Publish current offer terms", exact: true }).click();
+  await commandClick(donorA, "Publish current offer terms");
   await coordinator
     .getByText("The shared record changed. Funding totals are current", { exact: false })
     .waitFor();
@@ -296,7 +315,7 @@ try {
     await person
       .locator("#perspective-suggestions")
       .fill("Verify reservation evidence and reconfirm revised terms.");
-    await person.getByRole("button", { name: "Record perspective", exact: true }).click();
+    await commandClick(person, "Record perspective");
     await person.getByText("Original perspectives", { exact: false }).waitFor();
   }
   await refresh(coordinator);
@@ -306,18 +325,13 @@ try {
     .getByRole("heading", { name: "Review the proposed approach", exact: true })
     .waitFor();
   assert.equal(aiCalls, 1);
-  await coordinator
-    .getByRole("button", { name: "Share synthesis for confirmation", exact: true })
-    .click();
+  await commandClick(coordinator, "Share synthesis for confirmation");
   for (const person of [recipient, donorA, donorB]) {
     await refresh(person);
-    await person.getByRole("button", { name: "Record synthesis response", exact: true }).click();
+    await commandClick(person, "Record synthesis response");
   }
   await refresh(coordinator);
-  await coordinator
-    .getByRole("button", { name: "Select this approach", exact: true })
-    .first()
-    .click();
+  await commandClick(coordinator, "Select this approach", "first");
   await coordinator
     .getByRole("heading", { name: "Approach selected, agreement not yet formed", exact: true })
     .waitFor();

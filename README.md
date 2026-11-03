@@ -1,9 +1,10 @@
-# Deliberation
+# Multi-party Agreements
 
-An experimental TypeScript protocol for multi-party deliberation and versioned
-agreement acceptance. Human and software participants contribute structured
-perspectives, review source-linked options, record dissent or abstention, and
-explicitly confirm each new synthesis before an option can be selected.
+An experimental platform for forming and coordinating agreements among multiple
+parties. It combines a standalone web app with a TypeScript core for structured
+deliberation, versioned agreement terms and explicit party acceptance. Participants
+contribute perspectives, review source-linked options, and track commitments,
+verification, expiry and the effects of changes.
 
 The core has **no runtime dependencies** and no network, database, system clock,
 or model calls. A standalone local reference app includes manual and optional
@@ -11,9 +12,12 @@ AI synthesis, plus a donor-coordination adapter for “many donors, one outcome.
 It runs independently of Civic Ledger, from which the initial policy helpers
 were extracted.
 
+Previously named **Deliberation**. The discussion component retains that name;
+existing saved records and protocol identifiers are unchanged.
+
 **Status:** experimental `0.0.3`. Source is available in
-[`civic-ledger/deliberation`](https://github.com/civic-ledger/deliberation).
-The name `@deliberation/core` remains provisional; npm publishing is deliberately
+[`civic-ledger/multi-party-agreements`](https://github.com/civic-ledger/multi-party-agreements).
+The name `@civic-ledger/multi-party-agreements` remains provisional; npm publishing is deliberately
 disabled until the maintainer confirms an owned npm scope.
 This is not a stable 1.0 protocol or a production financial service.
 
@@ -46,7 +50,12 @@ npm pack
 ```
 
 ```ts
-import { createSession, decide, apply, type SessionConfig } from "@deliberation/core";
+import {
+  createSession,
+  decide,
+  apply,
+  type SessionConfig,
+} from "@civic-ledger/multi-party-agreements";
 
 const config: SessionConfig = {
   id: "architecture-review",
@@ -90,12 +99,12 @@ human participant. See the [API and integration contract](docs/API.md),
 
 ## Package boundaries
 
-| Export                                  | Purpose                                                                                    |
-| --------------------------------------- | ------------------------------------------------------------------------------------------ |
-| `@deliberation/core`                    | Pure session commands, state projection, validators, policy helpers and general agreements |
-| `@deliberation/core/providers`          | Optional provider interface, manual provider and explicit model transport hook             |
-| `@deliberation/core/agreements`         | Versioned agreement terms and explicit party acceptance                                    |
-| `@deliberation/core/donor-coordination` | Separate experimental donor, expiry, evidence, dependency and funding rules                |
+| Export                                                    | Purpose                                                                                    |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `@civic-ledger/multi-party-agreements`                    | Pure session commands, state projection, validators, policy helpers and general agreements |
+| `@civic-ledger/multi-party-agreements/providers`          | Optional provider interface, manual provider and explicit model transport hook             |
+| `@civic-ledger/multi-party-agreements/agreements`         | Versioned agreement terms and explicit party acceptance                                    |
+| `@civic-ledger/multi-party-agreements/donor-coordination` | Separate experimental donor, expiry, evidence, dependency and funding rules                |
 
 The `web/` directory is a reference host, not part of the neutral protocol. Its
 OpenAI connection stays server-side. Its shared agreement mode uses scoped
