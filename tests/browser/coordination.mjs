@@ -194,14 +194,20 @@ try {
   );
   await donorB.getByRole("button", { name: "Publish current offer terms", exact: true }).click();
   await refresh(recipient);
-  await recipient
-    .getByRole("button", { name: "Accept conditional offer", exact: true })
-    .first()
-    .click();
-  await recipient
-    .getByRole("button", { name: "Accept conditional offer", exact: true })
-    .first()
-    .click();
+  // Wait for each rendered result before accepting the next offer.
+  for (const remaining of [2, 1]) {
+    await recipient.waitForFunction(
+      (count) => document.querySelectorAll('[data-action="accept-offer"]').length === count,
+      remaining,
+    );
+    await recipient
+      .getByRole("button", { name: "Accept conditional offer", exact: true })
+      .first()
+      .click();
+  }
+  await recipient.waitForFunction(
+    () => document.querySelectorAll('[data-action="accept-offer"]').length === 0,
+  );
   await refresh(verifier);
   await tab(verifier, "Offers & conditions");
   await proofAction(
