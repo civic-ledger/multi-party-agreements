@@ -13,19 +13,19 @@ and model artifacts are untrusted. The reference host and its local filesystem
 operator are trusted; it does not defend against an administrator editing the
 store. Local release checks concern source distribution, not event integrity.
 
-| Threat | Implemented control | Residual risk / host work |
-| --- | --- | --- |
-| A model fabricates approval | Strict artifact fields, source checks, explicit human confirmation and selection commands | Prose can be misleading; semantic review is still required. |
-| Prompt injection in participant content | Inputs are described as untrusted; synthesis path executes no model tools; validate output | Prompt instructions are not a security boundary; there is no formal injection-resistance claim. |
-| A source or concern disappears | Stable original contributions, source coverage and addressed/unresolved checks | Referencing a source does not prove its meaning was preserved. |
-| A client impersonates another participant | Host authentication contract; scoped role tokens in shared reference mode; server-assigned actor | Bearer link possession is not real-world identity; sharing a link shares its authority. |
-| Stale or concurrent acceptance | Expected version checks, per-workspace serialization, synthesis IDs and agreement revisions | Reference storage is single-process; production needs transactional durable storage and contention handling. |
-| Old offer appears to cover a target | Expiry checks, separate stage totals, verified reservation gate and dependency impacts | A verification attestation is not bank custody or proof of external financial truth. |
-| Terms change after parties accept | Immutable offer snapshots, invalidated agreement acceptance and explicit reconfirmation | Legal interpretation, disputes, corrections and partial delivery need domain-specific work. |
-| A replayed or forged event bypasses policy | Trusted-event boundary; shared reference imports revalidate commands | `apply` itself does not revalidate hostile event payloads. No signed or hash-linked log is provided. |
-| Credential/data leaks in a source release | Allowlisted package/source export, ignored local storage, text checks and synthetic canary packaging tests | Guards are deliberately narrow; maintainers must review source rights and actual artifact contents. |
-| A web page abuses local mutation endpoints | Host/origin/content-type checks, loopback bind, CSP and participant authorization | Same-machine users and server operators remain trusted. No public-host abuse protection exists. |
-| Provider error exposes confidential data | Bounded generic errors and no raw provider error logging | Provider retention, endpoint handling and account controls are outside the core. |
+| Threat                                     | Implemented control                                                                                        | Residual risk / host work                                                                                    |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| A model fabricates approval                | Strict artifact fields, source checks, explicit human confirmation and selection commands                  | Prose can be misleading; semantic review is still required.                                                  |
+| Prompt injection in participant content    | Inputs are described as untrusted; synthesis path executes no model tools; validate output                 | Prompt instructions are not a security boundary; there is no formal injection-resistance claim.              |
+| A source or concern disappears             | Stable original contributions, source coverage and addressed/unresolved checks                             | Referencing a source does not prove its meaning was preserved.                                               |
+| A client impersonates another participant  | Host authentication contract; scoped role tokens in shared reference mode; server-assigned actor           | Bearer link possession is not real-world identity; sharing a link shares its authority.                      |
+| Stale or concurrent acceptance             | Expected version checks, per-workspace serialization, synthesis IDs and agreement revisions                | Reference storage is single-process; production needs transactional durable storage and contention handling. |
+| Old offer appears to cover a target        | Expiry checks, separate stage totals, verified reservation gate and dependency impacts                     | A verification attestation is not bank custody or proof of external financial truth.                         |
+| Terms change after parties accept          | Immutable offer snapshots, invalidated agreement acceptance and explicit reconfirmation                    | Legal interpretation, disputes, corrections and partial delivery need domain-specific work.                  |
+| A replayed or forged event bypasses policy | Trusted-event boundary; shared reference imports revalidate commands                                       | `apply` itself does not revalidate hostile event payloads. No signed or hash-linked log is provided.         |
+| Credential/data leaks in a source release  | Allowlisted package/source export, ignored local storage, text checks and synthetic canary packaging tests | Guards are deliberately narrow; maintainers must review source rights and actual artifact contents.          |
+| A web page abuses local mutation endpoints | Host/origin/content-type checks, loopback bind, CSP and participant authorization                          | Same-machine users and server operators remain trusted. No public-host abuse protection exists.              |
+| Provider error exposes confidential data   | Bounded generic errors and no raw provider error logging                                                   | Provider retention, endpoint handling and account controls are outside the core.                             |
 
 ## Current privacy limits
 

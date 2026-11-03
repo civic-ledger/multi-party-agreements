@@ -8,16 +8,16 @@ no runtime dependencies; the reference server uses Node.js built-ins.
 
 Import from `@deliberation/core`.
 
-| Function | Contract |
-| --- | --- |
-| `createSession(config: SessionConfig): Session` | Validate the fixed participant/category configuration and return a version-0 collecting session. |
-| `decide(session, command, selectionPolicy?): Event[]` | Validate actor permissions, stage, expected version and command content. Return one accepted event, or no event for a repeated command ID. |
-| `apply(session, event): Session` | Project the next trusted accepted event without mutating the previous state. Check protocol version, session and event sequence. |
-| `project(config, events): Session` | Reconstruct state by applying a trusted event sequence from version 0. |
-| `contributionStatus(session)` | Return readiness plus missing required categories and participants. |
-| `currentSynthesis(session)` | Return the active artifact or null; earlier artifacts remain in the state. |
-| `validateSynthesis(value: unknown, session): string[]` | Return structural/coverage errors, including missing source coverage and invalid options. |
-| `validateOptions(value: unknown, session): string[]` | Check size, option IDs, valid sources, concern disposition and condition tracing. |
+| Function                                               | Contract                                                                                                                                   |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `createSession(config: SessionConfig): Session`        | Validate the fixed participant/category configuration and return a version-0 collecting session.                                           |
+| `decide(session, command, selectionPolicy?): Event[]`  | Validate actor permissions, stage, expected version and command content. Return one accepted event, or no event for a repeated command ID. |
+| `apply(session, event): Session`                       | Project the next trusted accepted event without mutating the previous state. Check protocol version, session and event sequence.           |
+| `project(config, events): Session`                     | Reconstruct state by applying a trusted event sequence from version 0.                                                                     |
+| `contributionStatus(session)`                          | Return readiness plus missing required categories and participants.                                                                        |
+| `currentSynthesis(session)`                            | Return the active artifact or null; earlier artifacts remain in the state.                                                                 |
+| `validateSynthesis(value: unknown, session): string[]` | Return structural/coverage errors, including missing source coverage and invalid options.                                                  |
+| `validateOptions(value: unknown, session): string[]`   | Check size, option IDs, valid sources, concern disposition and condition tracing.                                                          |
 
 `SessionConfig` contains a host-defined issue, explicit participants, configurable
 categories, required contributor IDs and required confirmer IDs. Each participant

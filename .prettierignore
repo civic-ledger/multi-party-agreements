@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.data/
+.release/
+outputs/
+coverage/
+SOURCE_MANIFEST.json
+.env
+.env.*
+LICENSE
+NOTICE

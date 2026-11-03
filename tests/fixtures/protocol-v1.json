@@ -13,23 +13,13 @@
         "id": "alex",
         "kind": "HUMAN",
         "role": "participant",
-        "permissions": [
-          "CONTRIBUTE",
-          "SYNTHESIZE",
-          "CONFIRM",
-          "SELECT"
-        ]
+        "permissions": ["CONTRIBUTE", "SYNTHESIZE", "CONFIRM", "SELECT"]
       },
       {
         "id": "sam",
         "kind": "HUMAN",
         "role": "participant",
-        "permissions": [
-          "CONTRIBUTE",
-          "SYNTHESIZE",
-          "CONFIRM",
-          "SELECT"
-        ]
+        "permissions": ["CONTRIBUTE", "SYNTHESIZE", "CONFIRM", "SELECT"]
       }
     ],
     "categories": [
@@ -40,14 +30,8 @@
         "minimumLength": 10
       }
     ],
-    "requiredContributorIds": [
-      "alex",
-      "sam"
-    ],
-    "requiredConfirmerIds": [
-      "alex",
-      "sam"
-    ]
+    "requiredContributorIds": ["alex", "sam"],
+    "requiredConfirmerIds": ["alex", "sam"]
   },
   "commands": [
     {
@@ -83,15 +67,11 @@
         "summary": [
           {
             "text": "Preserve jobs across restarts without duplicate execution.",
-            "sourceIds": [
-              "reliability"
-            ]
+            "sourceIds": ["reliability"]
           },
           {
             "text": "Bound recurring operational effort.",
-            "sourceIds": [
-              "workload"
-            ]
+            "sourceIds": ["workload"]
           }
         ],
         "tensions": [],
@@ -103,21 +83,14 @@
             "conditions": [
               {
                 "text": "Verify restart recovery and duplicate suppression in the pilot.",
-                "sourceIds": [
-                  "reliability"
-                ]
+                "sourceIds": ["reliability"]
               },
               {
                 "text": "Agree and monitor an operating effort limit before expanding.",
-                "sourceIds": [
-                  "workload"
-                ]
+                "sourceIds": ["workload"]
               }
             ],
-            "addressedSourceIds": [
-              "reliability",
-              "workload"
-            ],
+            "addressedSourceIds": ["reliability", "workload"],
             "unresolvedSourceIds": []
           }
         ],
@@ -211,15 +184,11 @@
           "summary": [
             {
               "text": "Preserve jobs across restarts without duplicate execution.",
-              "sourceIds": [
-                "reliability"
-              ]
+              "sourceIds": ["reliability"]
             },
             {
               "text": "Bound recurring operational effort.",
-              "sourceIds": [
-                "workload"
-              ]
+              "sourceIds": ["workload"]
             }
           ],
           "tensions": [],
@@ -231,21 +200,14 @@
               "conditions": [
                 {
                   "text": "Verify restart recovery and duplicate suppression in the pilot.",
-                  "sourceIds": [
-                    "reliability"
-                  ]
+                  "sourceIds": ["reliability"]
                 },
                 {
                   "text": "Agree and monitor an operating effort limit before expanding.",
-                  "sourceIds": [
-                    "workload"
-                  ]
+                  "sourceIds": ["workload"]
                 }
               ],
-              "addressedSourceIds": [
-                "reliability",
-                "workload"
-              ],
+              "addressedSourceIds": ["reliability", "workload"],
               "unresolvedSourceIds": []
             }
           ],
@@ -320,23 +282,13 @@
           "id": "alex",
           "kind": "HUMAN",
           "role": "participant",
-          "permissions": [
-            "CONTRIBUTE",
-            "SYNTHESIZE",
-            "CONFIRM",
-            "SELECT"
-          ]
+          "permissions": ["CONTRIBUTE", "SYNTHESIZE", "CONFIRM", "SELECT"]
         },
         {
           "id": "sam",
           "kind": "HUMAN",
           "role": "participant",
-          "permissions": [
-            "CONTRIBUTE",
-            "SYNTHESIZE",
-            "CONFIRM",
-            "SELECT"
-          ]
+          "permissions": ["CONTRIBUTE", "SYNTHESIZE", "CONFIRM", "SELECT"]
         }
       ],
       "categories": [
@@ -347,14 +299,8 @@
           "minimumLength": 10
         }
       ],
-      "requiredContributorIds": [
-        "alex",
-        "sam"
-      ],
-      "requiredConfirmerIds": [
-        "alex",
-        "sam"
-      ]
+      "requiredContributorIds": ["alex", "sam"],
+      "requiredConfirmerIds": ["alex", "sam"]
     },
     "version": 6,
     "stage": "OPTION_SELECTED",
@@ -378,15 +324,11 @@
         "summary": [
           {
             "text": "Preserve jobs across restarts without duplicate execution.",
-            "sourceIds": [
-              "reliability"
-            ]
+            "sourceIds": ["reliability"]
           },
           {
             "text": "Bound recurring operational effort.",
-            "sourceIds": [
-              "workload"
-            ]
+            "sourceIds": ["workload"]
           }
         ],
         "tensions": [],
@@ -398,21 +340,14 @@
             "conditions": [
               {
                 "text": "Verify restart recovery and duplicate suppression in the pilot.",
-                "sourceIds": [
-                  "reliability"
-                ]
+                "sourceIds": ["reliability"]
               },
               {
                 "text": "Agree and monitor an operating effort limit before expanding.",
-                "sourceIds": [
-                  "workload"
-                ]
+                "sourceIds": ["workload"]
               }
             ],
-            "addressedSourceIds": [
-              "reliability",
-              "workload"
-            ],
+            "addressedSourceIds": ["reliability", "workload"],
             "unresolvedSourceIds": []
           }
         ],

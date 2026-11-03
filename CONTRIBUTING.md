@@ -23,6 +23,24 @@ The tests start isolated loopback servers on ephemeral ports, use temporary data
 directories and synthetic identities, and clean them up. Browser screenshots
 are written to ignored `outputs/`; participant access-link fields are masked.
 
+## Lint and format
+
+`npm run check` enforces ESLint and Prettier before type, syntax and behavioral
+checks. JavaScript and TypeScript use the recommended ESLint rules, with explicit
+block braces, strict equality and unused-variable checks. Prettier owns layout:
+two-space indentation, consistent wrapping, quotes and semicolons. These checks
+run on pushes and pull requests through the existing CI workflow.
+
+```sh
+npm run lint:fix
+npm run format
+npm run check
+```
+
+`lint:fix` and `format` edit files; `lint` and `format:check` only validate them.
+Generated builds, dependencies, local participant data and release artifacts are
+excluded. The complete LICENSE and NOTICE are kept unchanged.
+
 ## Changes to propose
 
 Keep the core deterministic. Inject identifiers, times, actor permissions and

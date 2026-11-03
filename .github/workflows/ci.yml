@@ -22,7 +22,8 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci --ignore-scripts
-      - run: npm run check
+      - name: Check lint, formatting, types, syntax and tests
+        run: npm run check
       - run: npm run demo
 
   reference-browser:

@@ -25,15 +25,15 @@ terminal. A session awaiting confirmation or ready for selection can be reopened
 by an actor with `REOPEN` permission. There is no separately stored `REOPENED`
 state; reopening returns to `COLLECTING`.
 
-| Command | Required permission | Preconditions and effect |
-| --- | --- | --- |
-| `CONTRIBUTE` | `CONTRIBUTE` | Collecting stage; actor is the contribution author; append a new stable source. |
-| `SYNTHESIZE` | `SYNTHESIZE` | Every required contributor/category is present; initial collection or an active modification request; validate artifact, make it active and require fresh confirmation. |
-| `CONFIRM` | `CONFIRM` | Current synthesis in confirmation/ready stage; record `CONFIRM`, `MODIFY`, `DISSENT` or `ABSTAIN`; only explicit confirmations from the required set permit selection. |
-| `SELECT` | `SELECT` | Options ready; exact current synthesis and option; host veto may reject; record selected outcome. |
-| `CLOSE` | `CLOSE` | Nonterminal session; preserve a reason and `NO_AGREEMENT` outcome. |
-| `CANCEL` | `CLOSE` | Nonterminal session; preserve a reason and terminal cancellation. |
-| `REOPEN` | `REOPEN` | A noncollecting, noncancelled session; retain sources/artifacts, clear active synthesis and outcome, and resume collection. |
+| Command      | Required permission | Preconditions and effect                                                                                                                                                |
+| ------------ | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CONTRIBUTE` | `CONTRIBUTE`        | Collecting stage; actor is the contribution author; append a new stable source.                                                                                         |
+| `SYNTHESIZE` | `SYNTHESIZE`        | Every required contributor/category is present; initial collection or an active modification request; validate artifact, make it active and require fresh confirmation. |
+| `CONFIRM`    | `CONFIRM`           | Current synthesis in confirmation/ready stage; record `CONFIRM`, `MODIFY`, `DISSENT` or `ABSTAIN`; only explicit confirmations from the required set permit selection.  |
+| `SELECT`     | `SELECT`            | Options ready; exact current synthesis and option; host veto may reject; record selected outcome.                                                                       |
+| `CLOSE`      | `CLOSE`             | Nonterminal session; preserve a reason and `NO_AGREEMENT` outcome.                                                                                                      |
+| `CANCEL`     | `CLOSE`             | Nonterminal session; preserve a reason and terminal cancellation.                                                                                                       |
+| `REOPEN`     | `REOPEN`            | A noncollecting, noncancelled session; retain sources/artifacts, clear active synthesis and outcome, and resume collection.                                             |
 
 Modification and dissent need substantive explanations. Missing actors and
 abstentions are never inferred as consent. A newly generated artifact may not

@@ -129,14 +129,14 @@ These rules implement the distinctions in the supplied “Many donors, one
 outcome” brief. They are experimental design choices, not a state machine
 established by the meeting.
 
-| Recorded stage | Who records the transition | Counts toward allocation? |
-| --- | --- | --- |
-| Intention | Donor | No |
-| Conditional offer, with a deadline | Donor | No |
-| Accepted commitment | Recipient accepts donor's current offer | No |
-| Declared reservation evidence | Donor, after condition verification | No |
-| Verified reservation | Independent verifier attests the evidence | Only under the current accepted agreement |
-| Delivered | Recipient confirms previously declared delivery | Records receipt as a fact |
+| Recorded stage                     | Who records the transition                      | Counts toward allocation?                 |
+| ---------------------------------- | ----------------------------------------------- | ----------------------------------------- |
+| Intention                          | Donor                                           | No                                        |
+| Conditional offer, with a deadline | Donor                                           | No                                        |
+| Accepted commitment                | Recipient accepts donor's current offer         | No                                        |
+| Declared reservation evidence      | Donor, after condition verification             | No                                        |
+| Verified reservation               | Independent verifier attests the evidence       | Only under the current accepted agreement |
+| Delivered                          | Recipient confirms previously declared delivery | Records receipt as a fact                 |
 
 Each offer retains its own amount, currency context, revision, availability
 deadline, conditions, verification attestations, and links to other offers.
@@ -213,19 +213,21 @@ been published. It retains the source repository's AGPL-3.0-only license.
 ## Small public API
 
 ```ts
-import { createSession, decide, apply, project } from '@deliberation/core';
+import { createSession, decide, apply, project } from "@deliberation/core";
 
 let session = createSession(config);
 const events = decide(session, {
-  id: 'command-1',
-  actorId: 'participant-1',
+  id: "command-1",
+  actorId: "participant-1",
   expectedVersion: 0,
-  at: '2026-10-08T10:00:00.000Z',
-  type: 'CONTRIBUTE',
+  at: "2026-10-08T10:00:00.000Z",
+  type: "CONTRIBUTE",
   contribution: {
-    id: 'contribution-1', participantId: 'participant-1',
-    categoryId: 'concern', text: 'We need a bounded recurring workload.'
-  }
+    id: "contribution-1",
+    participantId: "participant-1",
+    categoryId: "concern",
+    text: "We need a bounded recurring workload.",
+  },
 });
 for (const event of events) session = apply(session, event);
 // Persist config and accepted events; reconstruct with project(config, events).

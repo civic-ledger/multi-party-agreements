@@ -1,5 +1,44 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f4"><title>Many parties, one outcome — Deliberation</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/coordination.css"><script type="module" src="/coordination.js"></script></head>
-<body><header><a href="/coordination.html" class="wordmark">Deliberation<span>Shared agreements</span></a><div id="tools"></div></header><div id="error" role="alert" hidden></div><div id="updates" hidden></div><main id="app"></main><footer>Experimental coordination rules. Reservations and delivery are evidence-backed records; this app does not hold or transfer money.</footer>
-<dialog id="ai-settings" aria-labelledby="ai-settings-title"><form id="ai-settings-form"><h2 id="ai-settings-title">AI settings</h2><p>Use an OpenAI API key on this local server. It is never included in an agreement or invitation.</p><label for="ai-key">OpenAI API key</label><input id="ai-key" type="password" autocomplete="off" spellcheck="false"><label for="ai-model">Model</label><input id="ai-model" required><p id="settings-error" role="alert" hidden></p><div class="actions"><button>Save for this run</button><button type="button" class="secondary" id="settings-close">Close</button></div></form></dialog>
-</body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f7f4" />
+    <title>Many parties, one outcome — Deliberation</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/coordination.css" />
+    <script type="module" src="/coordination.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="/coordination.html" class="wordmark">Deliberation<span>Shared agreements</span></a>
+      <div id="tools"></div>
+    </header>
+    <div id="error" role="alert" hidden></div>
+    <div id="updates" hidden></div>
+    <main id="app"></main>
+    <footer>
+      Experimental coordination rules. Reservations and delivery are evidence-backed records; this
+      app does not hold or transfer money.
+    </footer>
+    <dialog id="ai-settings" aria-labelledby="ai-settings-title">
+      <form id="ai-settings-form">
+        <h2 id="ai-settings-title">AI settings</h2>
+        <p>
+          Use an OpenAI API key on this local server. It is never included in an agreement or
+          invitation.
+        </p>
+        <label for="ai-key">OpenAI API key</label
+        ><input id="ai-key" type="password" autocomplete="off" spellcheck="false" /><label
+          for="ai-model"
+          >Model</label
+        ><input id="ai-model" required />
+        <p id="settings-error" role="alert" hidden></p>
+        <div class="actions">
+          <button>Save for this run</button
+          ><button type="button" class="secondary" id="settings-close">Close</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

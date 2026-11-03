@@ -46,33 +46,38 @@ npm pack
 ```
 
 ```ts
-import { createSession, decide, apply, type SessionConfig } from '@deliberation/core';
+import { createSession, decide, apply, type SessionConfig } from "@deliberation/core";
 
 const config: SessionConfig = {
-  id: 'architecture-review',
+  id: "architecture-review",
   issue: {
-    title: 'Choose a background job architecture',
-    description: 'Compare approaches while preserving reliability and workload concerns.'
+    title: "Choose a background job architecture",
+    description: "Compare approaches while preserving reliability and workload concerns.",
   },
-  participants: ['alex', 'sam'].map(id => ({
-    id, kind: 'HUMAN', role: 'participant',
-    permissions: ['CONTRIBUTE', 'SYNTHESIZE', 'CONFIRM', 'SELECT']
+  participants: ["alex", "sam"].map((id) => ({
+    id,
+    kind: "HUMAN",
+    role: "participant",
+    permissions: ["CONTRIBUTE", "SYNTHESIZE", "CONFIRM", "SELECT"],
   })),
-  categories: [
-    { id: 'concern', required: true, requiresResolution: true, minimumLength: 10 }
-  ],
-  requiredContributorIds: ['alex', 'sam'],
-  requiredConfirmerIds: ['alex', 'sam']
+  categories: [{ id: "concern", required: true, requiresResolution: true, minimumLength: 10 }],
+  requiredContributorIds: ["alex", "sam"],
+  requiredConfirmerIds: ["alex", "sam"],
 };
 
 let session = createSession(config);
 const events = decide(session, {
-  id: 'command-1', actorId: 'alex', expectedVersion: 0,
-  at: '2026-10-22T09:00:00.000Z', type: 'CONTRIBUTE',
+  id: "command-1",
+  actorId: "alex",
+  expectedVersion: 0,
+  at: "2026-10-22T09:00:00.000Z",
+  type: "CONTRIBUTE",
   contribution: {
-    id: 'concern-1', participantId: 'alex', categoryId: 'concern',
-    text: 'Jobs need to survive a process restart without running twice.'
-  }
+    id: "concern-1",
+    participantId: "alex",
+    categoryId: "concern",
+    text: "Jobs need to survive a process restart without running twice.",
+  },
 });
 for (const event of events) session = apply(session, event);
 ```
@@ -85,12 +90,12 @@ human participant. See the [API and integration contract](docs/API.md),
 
 ## Package boundaries
 
-| Export | Purpose |
-| --- | --- |
-| `@deliberation/core` | Pure session commands, state projection, validators, policy helpers and general agreements |
-| `@deliberation/core/providers` | Optional provider interface, manual provider and explicit model transport hook |
-| `@deliberation/core/agreements` | Versioned agreement terms and explicit party acceptance |
-| `@deliberation/core/donor-coordination` | Separate experimental donor, expiry, evidence, dependency and funding rules |
+| Export                                  | Purpose                                                                                    |
+| --------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `@deliberation/core`                    | Pure session commands, state projection, validators, policy helpers and general agreements |
+| `@deliberation/core/providers`          | Optional provider interface, manual provider and explicit model transport hook             |
+| `@deliberation/core/agreements`         | Versioned agreement terms and explicit party acceptance                                    |
+| `@deliberation/core/donor-coordination` | Separate experimental donor, expiry, evidence, dependency and funding rules                |
 
 The `web/` directory is a reference host, not part of the neutral protocol. Its
 OpenAI connection stays server-side. Its shared agreement mode uses scoped
@@ -120,10 +125,13 @@ embedding it.
 ## Develop and contribute
 
 ```sh
-npm run check          # TypeScript, JavaScript syntax, protocol, HTTP and package tests
+npm run check          # ESLint, Prettier, types, syntax, protocol, HTTP and package tests
 npx playwright install chromium
 npm run test:web       # Independent local, AI-mock and five-party browser flows
 ```
+
+Use `npm run lint:fix` and `npm run format` to apply the repository conventions.
+CI runs the read-only `lint` and `format:check` commands as part of `check`.
 
 A local Chromium executable can be supplied through `DELIBERATION_CHROME_PATH`.
 Tests use synthetic records and provider responses; no paid model call or real
