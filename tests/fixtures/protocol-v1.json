@@ -1,0 +1,457 @@
+{
+  "fixtureVersion": 1,
+  "protocolVersion": 1,
+  "description": "Synthetic language-neutral session conformance sequence.",
+  "config": {
+    "id": "architecture-conformance",
+    "issue": {
+      "title": "Choose a reversible architecture",
+      "description": "Compare reliability needs and recurring operational workload."
+    },
+    "participants": [
+      {
+        "id": "alex",
+        "kind": "HUMAN",
+        "role": "participant",
+        "permissions": [
+          "CONTRIBUTE",
+          "SYNTHESIZE",
+          "CONFIRM",
+          "SELECT"
+        ]
+      },
+      {
+        "id": "sam",
+        "kind": "HUMAN",
+        "role": "participant",
+        "permissions": [
+          "CONTRIBUTE",
+          "SYNTHESIZE",
+          "CONFIRM",
+          "SELECT"
+        ]
+      }
+    ],
+    "categories": [
+      {
+        "id": "concern",
+        "required": true,
+        "requiresResolution": true,
+        "minimumLength": 10
+      }
+    ],
+    "requiredContributorIds": [
+      "alex",
+      "sam"
+    ],
+    "requiredConfirmerIds": [
+      "alex",
+      "sam"
+    ]
+  },
+  "commands": [
+    {
+      "type": "CONTRIBUTE",
+      "contribution": {
+        "id": "reliability",
+        "participantId": "alex",
+        "categoryId": "concern",
+        "text": "Jobs must survive restarts without running twice."
+      },
+      "id": "command-1",
+      "actorId": "alex",
+      "expectedVersion": 0,
+      "at": "2026-10-22T09:00:00.000Z"
+    },
+    {
+      "type": "CONTRIBUTE",
+      "contribution": {
+        "id": "workload",
+        "participantId": "sam",
+        "categoryId": "concern",
+        "text": "Recurring operational effort must stay within an agreed limit."
+      },
+      "id": "command-2",
+      "actorId": "sam",
+      "expectedVersion": 1,
+      "at": "2026-10-22T09:00:00.000Z"
+    },
+    {
+      "type": "SYNTHESIZE",
+      "synthesis": {
+        "id": "synthesis-1",
+        "summary": [
+          {
+            "text": "Preserve jobs across restarts without duplicate execution.",
+            "sourceIds": [
+              "reliability"
+            ]
+          },
+          {
+            "text": "Bound recurring operational effort.",
+            "sourceIds": [
+              "workload"
+            ]
+          }
+        ],
+        "tensions": [],
+        "options": [
+          {
+            "id": "bounded-pilot",
+            "title": "Run a bounded pilot",
+            "description": "Test reliability and workload before extending the approach.",
+            "conditions": [
+              {
+                "text": "Verify restart recovery and duplicate suppression in the pilot.",
+                "sourceIds": [
+                  "reliability"
+                ]
+              },
+              {
+                "text": "Agree and monitor an operating effort limit before expanding.",
+                "sourceIds": [
+                  "workload"
+                ]
+              }
+            ],
+            "addressedSourceIds": [
+              "reliability",
+              "workload"
+            ],
+            "unresolvedSourceIds": []
+          }
+        ],
+        "provenance": {
+          "method": "MANUAL",
+          "provider": "facilitator",
+          "model": "none",
+          "templateVersion": "fixture-1"
+        }
+      },
+      "id": "command-3",
+      "actorId": "alex",
+      "expectedVersion": 2,
+      "at": "2026-10-22T09:00:00.000Z"
+    },
+    {
+      "type": "CONFIRM",
+      "synthesisId": "synthesis-1",
+      "decision": "CONFIRM",
+      "detail": "",
+      "id": "command-4",
+      "actorId": "alex",
+      "expectedVersion": 3,
+      "at": "2026-10-22T09:00:00.000Z"
+    },
+    {
+      "type": "CONFIRM",
+      "synthesisId": "synthesis-1",
+      "decision": "CONFIRM",
+      "detail": "",
+      "id": "command-5",
+      "actorId": "sam",
+      "expectedVersion": 4,
+      "at": "2026-10-22T09:00:00.000Z"
+    },
+    {
+      "type": "SELECT",
+      "synthesisId": "synthesis-1",
+      "optionId": "bounded-pilot",
+      "id": "command-6",
+      "actorId": "alex",
+      "expectedVersion": 5,
+      "at": "2026-10-22T09:00:00.000Z"
+    }
+  ],
+  "events": [
+    {
+      "protocolVersion": 1,
+      "sessionId": "architecture-conformance",
+      "version": 1,
+      "command": {
+        "type": "CONTRIBUTE",
+        "contribution": {
+          "id": "reliability",
+          "participantId": "alex",
+          "categoryId": "concern",
+          "text": "Jobs must survive restarts without running twice."
+        },
+        "id": "command-1",
+        "actorId": "alex",
+        "expectedVersion": 0,
+        "at": "2026-10-22T09:00:00.000Z"
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "sessionId": "architecture-conformance",
+      "version": 2,
+      "command": {
+        "type": "CONTRIBUTE",
+        "contribution": {
+          "id": "workload",
+          "participantId": "sam",
+          "categoryId": "concern",
+          "text": "Recurring operational effort must stay within an agreed limit."
+        },
+        "id": "command-2",
+        "actorId": "sam",
+        "expectedVersion": 1,
+        "at": "2026-10-22T09:00:00.000Z"
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "sessionId": "architecture-conformance",
+      "version": 3,
+      "command": {
+        "type": "SYNTHESIZE",
+        "synthesis": {
+          "id": "synthesis-1",
+          "summary": [
+            {
+              "text": "Preserve jobs across restarts without duplicate execution.",
+              "sourceIds": [
+                "reliability"
+              ]
+            },
+            {
+              "text": "Bound recurring operational effort.",
+              "sourceIds": [
+                "workload"
+              ]
+            }
+          ],
+          "tensions": [],
+          "options": [
+            {
+              "id": "bounded-pilot",
+              "title": "Run a bounded pilot",
+              "description": "Test reliability and workload before extending the approach.",
+              "conditions": [
+                {
+                  "text": "Verify restart recovery and duplicate suppression in the pilot.",
+                  "sourceIds": [
+                    "reliability"
+                  ]
+                },
+                {
+                  "text": "Agree and monitor an operating effort limit before expanding.",
+                  "sourceIds": [
+                    "workload"
+                  ]
+                }
+              ],
+              "addressedSourceIds": [
+                "reliability",
+                "workload"
+              ],
+              "unresolvedSourceIds": []
+            }
+          ],
+          "provenance": {
+            "method": "MANUAL",
+            "provider": "facilitator",
+            "model": "none",
+            "templateVersion": "fixture-1"
+          }
+        },
+        "id": "command-3",
+        "actorId": "alex",
+        "expectedVersion": 2,
+        "at": "2026-10-22T09:00:00.000Z"
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "sessionId": "architecture-conformance",
+      "version": 4,
+      "command": {
+        "type": "CONFIRM",
+        "synthesisId": "synthesis-1",
+        "decision": "CONFIRM",
+        "detail": "",
+        "id": "command-4",
+        "actorId": "alex",
+        "expectedVersion": 3,
+        "at": "2026-10-22T09:00:00.000Z"
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "sessionId": "architecture-conformance",
+      "version": 5,
+      "command": {
+        "type": "CONFIRM",
+        "synthesisId": "synthesis-1",
+        "decision": "CONFIRM",
+        "detail": "",
+        "id": "command-5",
+        "actorId": "sam",
+        "expectedVersion": 4,
+        "at": "2026-10-22T09:00:00.000Z"
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "sessionId": "architecture-conformance",
+      "version": 6,
+      "command": {
+        "type": "SELECT",
+        "synthesisId": "synthesis-1",
+        "optionId": "bounded-pilot",
+        "id": "command-6",
+        "actorId": "alex",
+        "expectedVersion": 5,
+        "at": "2026-10-22T09:00:00.000Z"
+      }
+    }
+  ],
+  "expectedState": {
+    "protocolVersion": 1,
+    "config": {
+      "id": "architecture-conformance",
+      "issue": {
+        "title": "Choose a reversible architecture",
+        "description": "Compare reliability needs and recurring operational workload."
+      },
+      "participants": [
+        {
+          "id": "alex",
+          "kind": "HUMAN",
+          "role": "participant",
+          "permissions": [
+            "CONTRIBUTE",
+            "SYNTHESIZE",
+            "CONFIRM",
+            "SELECT"
+          ]
+        },
+        {
+          "id": "sam",
+          "kind": "HUMAN",
+          "role": "participant",
+          "permissions": [
+            "CONTRIBUTE",
+            "SYNTHESIZE",
+            "CONFIRM",
+            "SELECT"
+          ]
+        }
+      ],
+      "categories": [
+        {
+          "id": "concern",
+          "required": true,
+          "requiresResolution": true,
+          "minimumLength": 10
+        }
+      ],
+      "requiredContributorIds": [
+        "alex",
+        "sam"
+      ],
+      "requiredConfirmerIds": [
+        "alex",
+        "sam"
+      ]
+    },
+    "version": 6,
+    "stage": "OPTION_SELECTED",
+    "contributions": [
+      {
+        "id": "reliability",
+        "participantId": "alex",
+        "categoryId": "concern",
+        "text": "Jobs must survive restarts without running twice."
+      },
+      {
+        "id": "workload",
+        "participantId": "sam",
+        "categoryId": "concern",
+        "text": "Recurring operational effort must stay within an agreed limit."
+      }
+    ],
+    "syntheses": [
+      {
+        "id": "synthesis-1",
+        "summary": [
+          {
+            "text": "Preserve jobs across restarts without duplicate execution.",
+            "sourceIds": [
+              "reliability"
+            ]
+          },
+          {
+            "text": "Bound recurring operational effort.",
+            "sourceIds": [
+              "workload"
+            ]
+          }
+        ],
+        "tensions": [],
+        "options": [
+          {
+            "id": "bounded-pilot",
+            "title": "Run a bounded pilot",
+            "description": "Test reliability and workload before extending the approach.",
+            "conditions": [
+              {
+                "text": "Verify restart recovery and duplicate suppression in the pilot.",
+                "sourceIds": [
+                  "reliability"
+                ]
+              },
+              {
+                "text": "Agree and monitor an operating effort limit before expanding.",
+                "sourceIds": [
+                  "workload"
+                ]
+              }
+            ],
+            "addressedSourceIds": [
+              "reliability",
+              "workload"
+            ],
+            "unresolvedSourceIds": []
+          }
+        ],
+        "provenance": {
+          "method": "MANUAL",
+          "provider": "facilitator",
+          "model": "none",
+          "templateVersion": "fixture-1"
+        }
+      }
+    ],
+    "synthesisId": "synthesis-1",
+    "confirmations": [
+      {
+        "participantId": "alex",
+        "synthesisId": "synthesis-1",
+        "decision": "CONFIRM",
+        "detail": ""
+      },
+      {
+        "participantId": "sam",
+        "synthesisId": "synthesis-1",
+        "decision": "CONFIRM",
+        "detail": ""
+      }
+    ],
+    "outcome": {
+      "kind": "SELECTED",
+      "optionId": "bounded-pilot",
+      "reason": "",
+      "actorId": "alex"
+    },
+    "appliedCommandIds": [
+      "command-1",
+      "command-2",
+      "command-3",
+      "command-4",
+      "command-5",
+      "command-6"
+    ]
+  }
+}

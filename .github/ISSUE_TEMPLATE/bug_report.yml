@@ -1,0 +1,23 @@
+name: Bug report
+description: Report a reproducible protocol, packaging or reference-app issue.
+body:
+  - type: markdown
+    attributes:
+      value: Read SECURITY.md before reporting security issues. Do not include credentials, participant links, personal records or real donor data.
+  - type: input
+    id: version
+    attributes:
+      label: Module and Node.js versions
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal synthetic reproduction
+      description: Include the command sequence, expected behavior and actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Operating system, browser and other relevant details

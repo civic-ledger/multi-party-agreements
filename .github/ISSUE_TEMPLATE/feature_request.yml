@@ -1,0 +1,16 @@
+name: Feature proposal
+description: Propose a protocol or integration improvement.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and affected participants
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Proposed behavior and tradeoffs
+      description: Explain effects on source preservation, dissent, confirmation, authority and compatibility.
+    validations:
+      required: true

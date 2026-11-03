@@ -1,0 +1,88 @@
+{
+  "name": "@deliberation/core",
+  "version": "0.0.3",
+  "private": true,
+  "description": "Experimental multi-party deliberation and versioned agreement protocol, with a standalone reference app",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./providers": {
+      "types": "./dist/providers.d.ts",
+      "import": "./dist/providers.js"
+    },
+    "./agreements": {
+      "types": "./dist/agreements.d.ts",
+      "import": "./dist/agreements.js"
+    },
+    "./donor-coordination": {
+      "types": "./dist/donor-coordination.d.ts",
+      "import": "./dist/donor-coordination.js"
+    },
+    "./fixtures/protocol-v1.json": "./tests/fixtures/protocol-v1.json"
+  },
+  "files": [
+    "dist/*.js",
+    "dist/*.d.ts",
+    "src/*.ts",
+    "web/*.mjs",
+    "web/*.js",
+    "web/*.html",
+    "web/*.css",
+    "examples/*.ts",
+    "docs/*.md",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
+    "tsconfig.json",
+    ".env.example",
+    "tests/fixtures/protocol-v1.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node web/server.mjs",
+    "dev": "npm run build && npm start",
+    "test": "npm run build && node --experimental-strip-types --test tests/*.test.ts tests/*.test.mjs",
+    "demo": "node --experimental-strip-types examples/run.ts",
+    "prepack": "npm run build",
+    "check:types": "tsc -p tsconfig.check.json",
+    "check:js": "node scripts/check-js.mjs",
+    "check": "npm run check:types && npm run check:js && npm test",
+    "test:web": "npm run build && node tests/browser/local.mjs && node tests/browser/ai.mjs && node tests/browser/coordination.mjs",
+    "check:package": "npm run build && node --test tests/package.test.mjs",
+    "release:source": "npm run build && node scripts/export-source.mjs",
+    "release:status": "node scripts/check-publication.mjs --status",
+    "prepublishOnly": "node scripts/check-publication.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "22.19.19",
+    "playwright": "1.61.1"
+  },
+  "sideEffects": false,
+  "keywords": [
+    "deliberation",
+    "multi-party",
+    "agreements",
+    "event-sourcing",
+    "typescript"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/civic-ledger/deliberation.git"
+  },
+  "bugs": {
+    "url": "https://github.com/civic-ledger/deliberation/issues"
+  },
+  "homepage": "https://github.com/civic-ledger/deliberation#readme"
+}

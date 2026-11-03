@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <title>Deliberation — a shared way forward</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header><a href="/" class="wordmark">Deliberation<span>Local workspace</span></a><div id="tools"></div></header>
+  <div id="error" role="alert" hidden></div>
+  <main id="app"></main>
+  <dialog id="ai-settings" aria-labelledby="ai-settings-title">
+    <form id="ai-settings-form">
+      <h2 id="ai-settings-title">AI settings</h2>
+      <p>Use your own OpenAI API key to draft options. The key stays in the local server’s memory for this run and is never saved in the conversation or browser storage.</p>
+      <label for="ai-key">OpenAI API key</label>
+      <input id="ai-key" type="password" autocomplete="off" spellcheck="false" placeholder="Enter your key, or leave blank to keep the loaded key">
+      <label for="ai-model">Model</label>
+      <input id="ai-model" required maxlength="120" spellcheck="false">
+      <p class="note">For configuration across restarts, copy .env.example to .env in the standalone folder and set OPENAI_API_KEY there.</p>
+      <p id="ai-settings-error" role="alert" hidden></p>
+      <div class="actions"><button type="submit">Save for this run</button><button type="button" class="secondary" id="ai-settings-close">Close</button></div>
+    </form>
+  </dialog>
+  <footer>Stored in this browser. Switching participants simulates a group; shared sign-in is not configured.</footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+/dist/
+/node_modules/
+/*.tgz
+/.env
+!/.env.example
+/.data/
+
+/outputs/
+/.release/
+/coverage/
+*.tsbuildinfo
+
+/SOURCE_MANIFEST.json

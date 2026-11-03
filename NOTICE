@@ -1,0 +1,19 @@
+Deliberation — experimental multi-party deliberation and agreements
+
+Copyright (c) 2026 Civic Ledger contributors
+SPDX-License-Identifier: AGPL-3.0-only
+
+This module was extracted from the Civic Ledger application. The original
+copyright attribution is preserved. This preparation does not relicense that
+code or establish ownership of the provisional @deliberation npm scope.
+
+The complete, unmodified GNU Affero General Public License version 3 is in
+LICENSE. That text was obtained from the SPDX license-list-data project:
+https://github.com/spdx/license-list-data/blob/main/text/AGPL-3.0-only.txt
+The canonical license is https://www.gnu.org/licenses/agpl-3.0.html.
+
+Reference-app examples and automated-test inputs are synthetic. The donor
+coordination adapter implements proposed experimental rules, not a protocol
+agreed in a meeting or a guarantee of legal or financial validity. No transcript,
+real donor record, credential, trademark grant, or third-party dataset is
+included in the intended release artifacts.
